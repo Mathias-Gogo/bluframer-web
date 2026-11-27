@@ -1,364 +1,191 @@
-/* ---------- bar ---------- */
+/* ---------- the pill ----------
+   Colours come from the page: the pill is the page's "dark" colour, its words the "contrast" colour.
+   (The fallbacks keep it right on the older pages, which have no --accent-contrast.) */
 .nav {
-  --logo-h: clamp(28px, 3vw, 38px);
   position: fixed;
-  inset: 0 0 auto 0;
+  inset: 14px 0 auto 0;
   z-index: 100;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 18px var(--gutter);
+  padding: 0 var(--gutter);
   pointer-events: none;
-  /* only the controls catch clicks, so the page stays scrollable underneath */
+  font-family: var(--font-sans, var(--font-body));
 }
 
-.nav>* {
+.nav > * {
   pointer-events: auto;
 }
 
-.nav__left {
-  justify-self: start;
-}
-
-.nav__right {
-  justify-self: end;
-}
-
-/* ---------- frosted backdrop, fades in on scroll ---------- */
-.nav::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -28px 0;
-  /* extends below the bar so the fade-out is soft */
-  z-index: -1;
-  pointer-events: none;
-  background: color-mix(in srgb, var(--light) 55%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  opacity: 0;
-  transition: opacity 0.35s var(--ease-io), background-color 0.35s var(--ease-io);
-}
-
-.nav[data-scrolled="true"]::before {
-  opacity: 1;
-}
-
-/* tint follows the section behind the bar */
-:root[data-nav-c="dark"] .nav::before {
-  background: color-mix(in srgb, var(--dark) 45%, transparent);
-}
-
-/* the full-screen menu is opaque, so hide the frost while it's open */
-.nav[data-open="true"]::before {
-  opacity: 0;
-}
-
-/* ---------- pills: dark on light pages, light on dark pages ---------- */
-.pill {
-  display: inline-flex;
+.nav__pill {
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 20px;
-  border: 0;
+  gap: clamp(12px, 2.2vw, 30px);
+  padding: 7px;
   border-radius: 999px;
   background: var(--dark);
-  color: var(--light);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 90%;
-  font-size: 1.05rem;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: 0 0 0 var(--mid);
-  transition:
-    transform 0.25s var(--ease-out),
-    box-shadow 0.25s var(--ease-out),
-    background-color 0.35s var(--ease-io),
-    color 0.35s var(--ease-io);
+  color: var(--accent-contrast, var(--light));
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5), 0 4px 10px -4px rgba(0, 0, 0, 0.3);
 }
 
-/* a hard offset shadow, like a sticker lifting off the page */
-.pill:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 var(--mid);
-}
-
-.pill:active {
-  transform: translate(0, 0);
-  box-shadow: 0 0 0 var(--mid);
-}
-
-/* Journey.jsx sets these when the dark story opens behind each control,
-   and the full-screen menu is always dark */
-:root[data-nav-c="dark"] .pill--menu,
-:root[data-nav-r="dark"] .pill--demo,
-.nav[data-open="true"] .pill {
-  background: var(--light);
-  color: var(--dark);
-}
-
-:root[data-nav-c="dark"] .pill--menu:focus-visible,
-:root[data-nav-r="dark"] .pill--demo:focus-visible,
-.nav[data-open="true"] .pill:focus-visible {
-  outline-color: var(--light);
-}
-
-.pill__label {
-  display: inline-block;
-  min-width: 3.1ch;
-  /* "Menu" and "Close" don't make the pill jump */
-  text-align: left;
-}
-
-/* ---------- burger ---------- */
-.burger {
-  position: relative;
-  width: 20px;
-  height: 14px;
-  flex: none;
-}
-
-.burger i {
-  position: absolute;
-  left: 0;
-  height: 2.5px;
-  border-radius: 2px;
-  background: currentColor;
-  transition:
-    transform 0.45s var(--ease-io),
-    opacity 0.2s,
-    width 0.3s var(--ease-io),
-    top 0.45s var(--ease-io);
-}
-
-.burger i:nth-child(1) {
-  top: 0;
-  width: 100%;
-}
-
-.burger i:nth-child(2) {
-  top: 5.75px;
-  width: 100%;
-}
-
-.burger i:nth-child(3) {
-  top: 11.5px;
-  width: 60%;
-}
-
-.pill--menu:hover .burger i:nth-child(3) {
-  width: 100%;
-}
-
-.pill--menu[aria-expanded="true"] .burger i:nth-child(1) {
-  top: 5.75px;
-  transform: rotate(45deg);
-}
-
-.pill--menu[aria-expanded="true"] .burger i:nth-child(2) {
-  opacity: 0;
-}
-
-.pill--menu[aria-expanded="true"] .burger i:nth-child(3) {
-  top: 5.75px;
-  width: 100%;
-  transform: rotate(-45deg);
-}
-
-/* ---------- full-screen menu ---------- */
-.menu {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
+/* the logo, in a white circle */
+.nav__badge {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  align-items: center;
-  gap: 4vw;
-  padding: 120px var(--gutter) 72px;
-  background: var(--dark);
-  color: var(--light);
-  visibility: hidden;
-  clip-path: circle(0 at var(--ox, 50%) var(--oy, 40px));
-  transition:
-    clip-path 0.75s var(--ease-io),
-    visibility 0s linear 0.75s;
-}
-
-.menu.is-open {
-  visibility: visible;
-  clip-path: circle(150vmax at var(--ox, 50%) var(--oy, 40px));
-  transition:
-    clip-path 0.9s var(--ease-io),
-    visibility 0s;
-}
-
-.menu__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.menu__item {
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
   overflow: hidden;
-  padding-bottom: 0.04em;
+  border-radius: 50%;
+  background: var(--white, #fff);
+  transition: transform 0.35s var(--ease-out);
 }
 
-.menu__link {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 80%;
-  font-size: clamp(3.2rem, 6vw, 9.5rem);
-  letter-spacing: -0.03em;
-  text-decoration: none;
-  transform: translateY(105%);
-  transition:
-    transform 0.8s var(--ease-out) 0s,
-    opacity 0.25s,
-    padding-left 0.35s var(--ease-out);
+.nav__badge:hover {
+  transform: rotate(-8deg) scale(1.05);
 }
 
-.menu.is-open .menu__link {
-  transform: translateY(0);
-  transition-delay: calc(0.3s + var(--i) * 70ms), 0s, 0s;
-}
-
-/* hover one link, the others step back */
-.menu__list:hover .menu__link {
-  opacity: 0.35;
-}
-
-.menu__list .menu__link:hover,
-.menu__list .menu__link:focus-visible {
-  opacity: 1;
-  padding-left: 0.18em;
-}
-
-.menu__preview {
-  position: relative;
-  justify-self: center;
-  width: min(420px, 100%);
-  aspect-ratio: 4 / 5;
-  rotate: -4deg;
-  border: 8px solid var(--light);
-  border-radius: 26px;
-  overflow: hidden;
-  background: var(--mid);
-  scale: 0.85;
-  opacity: 0;
-  transition:
-    scale 0.7s var(--ease-out),
-    opacity 0.5s;
-}
-
-.menu.is-open .menu__preview {
-  scale: 1;
-  opacity: 1;
-  transition-delay: 0.45s;
-}
-
-.menu__preview img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+/* the logo image is the swirl and the word "asha" side by side: show only the swirl */
+.nav__logo {
+  grid-area: 1 / 1;
+  width: 32px;
+  height: 32px;
+  max-width: none;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.3s;
+  object-position: left center;
 }
 
-.menu__preview img.is-active {
-  opacity: 1;
-}
-
-.menu__mail {
-  position: absolute;
-  left: var(--gutter);
-  bottom: 28px;
-  font-size: 1.1rem;
-  text-decoration: none;
-  border-bottom: 1.5px solid currentColor;
-  padding-bottom: 2px;
-}
-
-.menu__mail:hover {
-  opacity: 0.7;
-}
-
-.menu :focus-visible {
-  outline-color: var(--light);
-}
-
-/* ---------- small screens ---------- */
-@media (max-width: 760px) {
-  .nav {
-    padding: 14px var(--gutter);
-  }
-
-  .pill {
-    padding: 10px 16px;
-    font-size: 0.95rem;
-  }
-
-  .menu {
-    grid-template-columns: 1fr;
-    align-content: center;
-  }
-
-  .menu__preview {
-    display: none;
-    /* no hover on touch, so skip the preview */
-  }
-}
-
-@media (max-width: 480px) {
-  .nav {
-    --logo-h: 26px;
-  }
-}
-
-/* ---------- phones: logo centred, hamburger alone on the right ---------- */
-.menu__demo {
+.nav__logo--dark {
   display: none;
 }
 
-@media (max-width: 760px) {
-  .nav__left {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
+.nav__links {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 36px);
+  margin: 0 6px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__links a {
+  display: block;
+  padding: 8px 2px;
+  color: inherit;
+  font: 600 0.98rem var(--font-sans, var(--font-body));
+  text-decoration: none;
+  opacity: 0.88;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 4px) / 0 1.5px no-repeat;
+  transition: opacity 0.2s, background-size 0.3s var(--ease-out);
+}
+
+.nav__links a:hover {
+  opacity: 1;
+  background-size: 100% 1.5px;
+}
+
+/* the call to action: the page's "white" on the dark pill */
+.nav__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--white, #fff);
+  color: var(--ink, var(--dark));
+  font: 700 0.95rem var(--font-sans, var(--font-body));
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.nav__cta:hover {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.nav a:focus-visible,
+.nav button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- phone: links move into a sheet ---------- */
+.nav__burger {
+  display: none;
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav__burger i {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.35s var(--ease-io), top 0.35s var(--ease-io);
+}
+
+.nav__burger i:nth-child(1) { top: 18px; }
+.nav__burger i:nth-child(2) { top: 26px; }
+.nav[data-open="true"] .nav__burger i:nth-child(1) { top: 22px; transform: rotate(45deg); }
+.nav[data-open="true"] .nav__burger i:nth-child(2) { top: 22px; transform: rotate(-45deg); }
+
+.nav__sheet {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .nav__links { display: none; }
+  .nav__burger { display: block; }
+  .nav__pill { gap: 8px; }
+  .nav__cta { padding: 0 18px; }
+
+  .nav__sheet {
+    display: grid;
+    gap: 2px;
+    width: 90%;
+    margin-top: 8px;
+    padding: 10px;
+    border-radius: 26px;
+    background: var(--dark);
+    color: var(--accent-contrast, var(--light));
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
+    transition: opacity 0.25s, transform 0.35s var(--ease-out), visibility 0s 0.35s;
   }
 
-  .pill--menu {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-    padding: 13px;
+  .nav[data-open="true"] .nav__sheet {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.25s, transform 0.35s var(--ease-out);
   }
 
-  .pill--menu .pill__label {
-    display: none;
-  }
-
-  .nav__right {
-    display: none;
-  }
-
-  .menu__demo {
-    display: inline-flex;
-    position: absolute;
-    left: var(--gutter);
-    right: var(--gutter);
-    bottom: 28px;
-    justify-content: center;
-    padding: 14px 20px;
-    border-radius: 999px;
-    background: var(--light);
-    color: var(--dark);
-    font-weight: 700;
+  .nav__sheet a {
+    padding: 14px 16px;
+    border-radius: 16px;
+    color: inherit;
+    font: 600 1.05rem var(--font-sans, var(--font-body));
     text-decoration: none;
   }
+
+  .nav__sheet a:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}
+
+/* the dark theme: the pill turns light, and its logo circle turns dark with the white logo */
+@media (prefers-color-scheme: dark) {
+  :root[data-page="home"] .nav__logo--light { display: none; }
+  :root[data-page="home"] .nav__logo--dark { display: block; }
 }

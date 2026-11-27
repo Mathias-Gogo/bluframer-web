@@ -7,31 +7,19 @@
   grid-area: 1 / 1;
   width: 100px;
   max-width: none;
-  transition:
-    opacity 0.35s var(--ease-io),
-    transform 0.3s var(--ease-out);
+  transition: transform 0.3s var(--ease-out);
 }
 
 .logo__img--on-dark {
-  opacity: 0;
+  display: none;
 }
 
 .logo:hover .logo__img {
   transform: rotate(-3deg);
 }
 
-/* the logo sits over a dark area: fade to the dark-background version */
-:root[data-nav-l="dark"] .logo__img--on-light,
-.nav[data-open="true"] .logo__img--on-light {
-  opacity: 0;
-}
-
-:root[data-nav-l="dark"] .logo__img--on-dark,
-.nav[data-open="true"] .logo__img--on-dark {
-  opacity: 1;
-}
-
-:root[data-nav-l="dark"] .logo:focus-visible,
-.nav[data-open="true"] .logo:focus-visible {
-  outline-color: var(--light);
+/* the home page follows the system's dark setting, so it needs the white logo then */
+@media (prefers-color-scheme: dark) {
+  :root[data-page="home"] .logo__img--on-light { display: none; }
+  :root[data-page="home"] .logo__img--on-dark { display: block; }
 }

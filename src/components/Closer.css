@@ -1,0 +1,144 @@
+.cl {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(70px, 10vw, 130px) var(--gutter) clamp(80px, 10vw, 130px);
+  overflow: hidden;
+}
+
+.cl__dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- the files, fanned out ---------- */
+.cl__fan {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(2px, 0.6vw, 8px);
+  width: 100%;
+  margin-bottom: clamp(48px, 9vw, 110px);
+}
+
+.fc {
+  position: relative;
+  flex: none;
+  width: clamp(104px, 14vw, 178px);
+  padding: 8px 8px 11px;
+  border-radius: 16px;
+  background: var(--white);
+  /* --n is set by Closer.jsx: 0 = resting in the fan, 1 = lifted, straightened and slightly larger */
+  --n: 0;
+  transform: translateY(calc(var(--y) - var(--n) * 18px)) rotate(calc(var(--r) * (1 - var(--n)))) scale(calc(1 + var(--n) * 0.06));
+  box-shadow: 0 calc(24px + var(--n) * 16px) calc(40px + var(--n) * 18px) -22px color-mix(in srgb, var(--dark) 60%, transparent), 0 0 0 1px var(--line);
+  will-change: transform;
+  display: grid;
+  gap: 1px;
+}
+
+.fc.is-up {
+  z-index: 2;
+}
+
+/* Asha's cursor glides between cards (position is set by Closer.jsx) */
+.cl__asha {
+  z-index: 3;
+}
+
+.cl__asha.is-ready {
+  transition: transform 1.15s var(--ease-io), opacity 0.3s;
+}
+
+.fc__thumb {
+  position: relative;
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--dark) 8%, var(--white));
+}
+
+.fc__thumb.is-folder {
+  display: grid;
+  place-items: center;
+  background: #dfeefe;
+}
+
+.fc__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fc__lock {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(11, 18, 32, 0.7);
+  color: #fff;
+  font: 700 0.62rem var(--font-sans);
+  backdrop-filter: blur(3px);
+}
+
+.fc b {
+  font: 700 0.78rem var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fc small {
+  font: 500 0.7rem var(--font-sans);
+  color: var(--mute);
+}
+
+/* ---------- words ---------- */
+.cl__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cl__copy h2 {
+  margin: 0;
+  max-width: 11ch;
+  font: 700 clamp(2.6rem, 6.6vw, 5.6rem) / 0.98 var(--font-sans);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.cl__copy p {
+  max-width: 28rem;
+  margin: 22px 0 30px;
+  font: 500 clamp(1rem, 1.3vw, 1.15rem) / 1.5 var(--font-sans);
+  color: var(--mute);
+}
+
+@media (max-width: 720px) {
+
+  .fc:nth-child(1),
+  .fc:nth-child(5) {
+    display: none;
+  }
+
+  .fc {
+    width: clamp(96px, 28vw, 130px);
+  }
+}
