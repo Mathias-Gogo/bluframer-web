@@ -112,12 +112,24 @@ button {
   --mark-filter: invert(1) brightness(0.3);
   /* turns the white logo dark on a light card */
 
-  /* the editor window always uses the app's dark theme */
-  --ed-paper: #0b1220;
-  --ed-panel: #121b30;
-  --ed-line: #1e2a46;
-  --ed-mute: #9aa8c4;
-  --ed-ink: #eef2fb;
+  /* ---------- the editor window: your two brand colours, flipped for light and dark ----------
+     Only --ed-bg and --ed-ink change with the theme. Everything else in the window is mixed from those two,
+     so it always stays black-and-white, in either theme. */
+  --brand-black: #0e0e01;
+  --brand-white: #f7f7f3;
+  --ed-bg: var(--brand-white);
+  --ed-ink: var(--brand-black);
+  --ed-mute: color-mix(in srgb, var(--ed-ink) 58%, var(--ed-bg));
+  /* small labels and numbers */
+  --ed-raise: color-mix(in srgb, var(--ed-ink) 9%, var(--ed-bg));
+  /* pills and the After / Before / Split switch */
+  --ed-panel: color-mix(in srgb, var(--ed-ink) 6%, var(--ed-bg));
+  /* picture frame and thumbnail backing */
+  --ed-line: color-mix(in srgb, var(--ed-ink) 14%, var(--ed-bg));
+  /* dividers and the window's edge */
+  --ed-track: color-mix(in srgb, var(--ed-ink) 22%, var(--ed-bg));
+  /* the empty part of a slider */
+  --ed-shadow: 0 50px 80px -46px rgba(14, 14, 1, 0.38);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -138,6 +150,11 @@ button {
     --glass-edge: rgba(255, 255, 255, 0.08);
     --glass-lift: 0 26px 50px -22px rgba(0, 0, 0, 0.7);
     --mark-filter: none;
+
+    /* the editor window turns black, with white ink */
+    --ed-bg: var(--brand-black);
+    --ed-ink: var(--brand-white);
+    --ed-shadow: 0 60px 90px -50px rgba(0, 0, 0, 0.85);
   }
 }
 

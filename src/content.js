@@ -6,18 +6,19 @@ export const APP_URL = "https://app.asha.com.ng";
 const opt = (url, w = 900) => url.replace("/image/upload/", `/image/upload/f_auto,q_auto,w_${w}/`);
 
 const P = [
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978049/3_ifwopd.jpg",
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978049/4_tcyqoa.jpg",
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978050/2_fqbwrx.jpg",
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978050/5_kukhk4.jpg",
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978049/1_lhs7vh.jpg",
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978050/9_tnanzs.jpg",
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978050/8_usob8y.jpg",
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978050/6_fyeatb.jpg",
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978051/7_norfhz.jpg",
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978051/10_msolsn.jpg",
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978674/12_kmmn3b.jpg",
-  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1790978674/13_ynnnsj.jpg",
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795820815/asha-19-1080p_vu2eaw.jpg",
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795820822/DSC01572.jpg_lh5yjb.jpg",
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795820823/DSC01457.jpg_s0barc.jpg",
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795820828/WhatsApp_Image_2026-11-27_at_7.47.29_PM_1_j6qf32.jpg",
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795675966/25-asha-__2_-2K_hk4yn9.jpg",
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795820815/asha-DSC09531_jpg-720p_tno41k.jpg",
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795820815/asha-DSC09531_jpg-720p_tno41k.jpg",
+  // From here needs real pictures
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795676013/36-asha-Spider-Man-2K_xic9ga.jpg",
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795675993/31-asha-dogflower-2K_r1wlnc.jpg",
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795675970/26-asha-__3_-2K_agz8rh.jpg",
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795676009/35-asha-red-2K_gxdfem.jpg",
+  "https://res.cloudinary.com/dbrjr5zqp/image/upload/v1795675918/13-asha-signature_edit_free_raws_-_IMG_9305-2K_qyhmm2.jpg",
 ];
 
 /* ---------- the pictures in the scroll demo ----------
@@ -66,8 +67,8 @@ export const fan = [
    A copy of the plans in the app (the app's plan list needs a login, so the website keeps its own).
    If a price or limit changes in the app, change it here too. */
 export const PLANS = [
-  { id: "free", label: "Free", price: 0, features: ["10 AI image processings a day", "Asha logo on processed pictures", "5 projects on your desk (20 pictures each)", "Download in 720p", "Retouch tools are locked"] },
-  { id: "basic", label: "Basic", price: 500, features: ["20 AI image processings a day", "No Asha logo on your pictures", "Retouch and skin tools", "25 projects on your desk (50 pictures each)", "Download in 1080p"] },
+  { id: "free", label: "Free", price: 0, features: ["10 AI image processings a day", "5 projects on your desk (20 pictures each)", "Download in 720p", "Retouch tools are locked"] },
+  { id: "basic", label: "Basic", price: 500, features: ["20 AI image processings a day", "Retouch and skin tools", "25 projects on your desk (50 pictures each)", "Download in 1080p"] },
   { id: "pro", label: "Pro", price: 1000, features: ["50 AI image processings a day", "No Asha logo, retouch tools included", "50 projects, as many pictures as you like", "Download in 1080p", "Processing 5x faster than Basic"] },
   { id: "studio", label: "Studio", price: 3000, features: ["Unlimited AI image processing", "No Asha logo, retouch tools included", "150 projects, as many pictures as you like", "Download in 1080p", "Processing 10x faster than Pro"] },
 ];
