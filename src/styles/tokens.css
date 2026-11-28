@@ -8,7 +8,7 @@
   --mid: color-mix(in srgb, var(--dark) 45%, var(--light));
 
   /* type */
-  --font-display: "Indie Flower", cursive;
+  --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Instrument Sans", sans-serif;
   /* the home page uses the same typeface as the app */
   --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
