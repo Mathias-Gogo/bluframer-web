@@ -68,8 +68,8 @@ export const fan = [
    If a price or limit changes in the app, change it here too. */
 export const PLANS = [
   { id: "free", label: "Free", price: 0, features: ["10 AI image processings a day", "5 projects on your desk (20 pictures each)", "Download in 720p", "Retouch tools are locked"] },
-  { id: "basic", label: "Basic", price: 500, features: ["20 AI image processings a day", "Retouch and skin tools", "25 projects on your desk (50 pictures each)", "Download in 1080p"] },
-  { id: "pro", label: "Pro", price: 1000, features: ["50 AI image processings a day", "No Asha logo, retouch tools included", "50 projects, as many pictures as you like", "Download in 1080p", "Processing 5x faster than Basic"] },
-  { id: "studio", label: "Studio", price: 3000, features: ["Unlimited AI image processing", "No Asha logo, retouch tools included", "150 projects, as many pictures as you like", "Download in 1080p", "Processing 10x faster than Pro"] },
+  { id: "basic", label: "Basic", price: 1500, features: ["100 AI image processings a month", "Retouch and skin tools", "25 projects on your desk (50 pictures each)", "Download in 1080p"] },
+  { id: "pro", label: "Pro", price: 2500, features: ["300 AI image processings a month", "No Asha logo, retouch tools included", "50 projects, as many pictures as you like", "Download in 1080p", "Processing 5x faster than Basic"] },
+  { id: "studio", label: "Studio", price: 5000, features: ["Unlimited AI image processing", "No Asha logo, retouch tools included", "150 projects, as many pictures as you like", "Download in 1080p", "Processing 10x faster than Pro"] },
 ];
 export const naira = (n) => (n === 0 ? "₦0" : `₦${n.toLocaleString("en-NG")}`);
