@@ -1,0 +1,15 @@
+.cfoot { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: clamp(40px, 6vw, 88px) clamp(16px, 5vw, 64px) 0; background: #0e0e10; color: #f7f7f3; font-family: Inter, system-ui, sans-serif; }
+.cfoot__geyser { position: absolute; left: 0; bottom: 0; width: 100%; height: 68%; z-index: -1; }
+.cfoot__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+.cfoot__brand img { display: block; width: 128px; height: auto; margin-bottom: 16px; }
+.cfoot__brand p { margin: 0; max-width: 28ch; line-height: 1.5; color: #b9bac0; }
+.cfoot nav { display: flex; flex-wrap: wrap; gap: clamp(32px, 7vw, 104px); }
+.cfoot nav div { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.cfoot h3 { margin: 0 0 8px; font: 700 12px Inter, system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9ca3; }
+.cfoot nav a, .cfoot nav button { padding: 0; border: 0; background: none; color: inherit; font: 600 16px Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.cfoot nav a:hover, .cfoot nav button:hover { text-decoration: underline; }
+.cfoot__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 48px; font-size: 12px; color: #9a9ca3; }
+.cfoot__legal p { margin: 0; }
+.cfoot__legal a { color: inherit; }
+.cfoot a:focus-visible, .cfoot button:focus-visible { outline: 3px solid #f7f7f3; outline-offset: 3px; }
+.cfoot__brand p, .cfoot__legal { font-weight: 600; }

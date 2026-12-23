@@ -1,4 +1,8 @@
 import App from "./App";
+import ParticleHero from "./components/ParticleHero";
+import ModelsSection from "./components/ModelsSection";
+import VisionSection from "./components/VisionSection";
+import CompanyFooter from "./components/CompanyFooter";
 import Send from "./wall/Send";
 import Wall from "./wall/Wall";
 import Stats from "./wall/Stats";
@@ -10,5 +14,6 @@ export default function Root() {
   if (path === "/wall/shame") return <Wall kind="shame" />;
   if (path === "/wall/fame") return <Wall kind="fame" />;
   if (path === "/stats") return <Stats />;
-  return <App />;
+  if (path === "/") return <><ParticleHero /><VisionSection /><ModelsSection /><CompanyFooter /></>; // company home page
+  return <App />; // /idia
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Navbar from "./components/Navbar";
+import IdiaNav from "./components/IdiaNav";
 import Hero from "./components/Hero";
 import EditorDemo from "./components/EditorDemo";
 import Features from "./components/Features";
@@ -51,7 +51,7 @@ export default function App() {
   const leadRatio = demo.ar ? Math.min(1.5, Math.max(0.75, 1 / demo.ar)) : 1.2;
   return (
     <>
-      <Navbar />
+      <IdiaNav />
       <main>
         <Hero demoSrc={demo.hero} demoFx={demo.beforeFx} leadRatio={leadRatio} />
         <EditorDemo demo={demo} />

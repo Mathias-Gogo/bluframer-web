@@ -1,0 +1,12 @@
+.vision { height: 340vh; background: #0e0e10; color: #f7f7f3; font-family: Georgia, "Times New Roman", serif; }
+.vision__stick { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; overflow: hidden; padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px); }
+.vision__label { margin: 0 0 clamp(24px, 6vh, 64px); font-size: 20px; color: #9a9ca3; }
+.vision h2 { margin: 0; max-width: 64vw; color: inherit; font: 400 min(5.4vw, 9vh, 80px)/1.1 Georgia, "Times New Roman", serif; letter-spacing: -0.025em; }
+.vision__word { opacity: 0.14; }
+.vision__objects { position: absolute; right: 0; bottom: 0; width: 44%; height: 48%; }
+.vision__flight { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; pointer-events: none; z-index: 5; }
+
+@media (max-width: 760px) {
+  .vision h2 { max-width: none; font-size: min(10vw, 6vh); }
+  .vision__objects { width: 100%; height: 44%; }
+}

@@ -88,7 +88,7 @@ export default function Footer() {
                     </div>
 
                     <div className="ft__base">
-                        <p>&copy; {new Date().getFullYear()} Asha Creative Technologies. All rights reserved.</p>
+                        <p>&copy; {new Date().getFullYear()} Asha Technologies. All rights reserved.</p>
                         <p>asha.com.ng</p>
                     </div>
                 </div>

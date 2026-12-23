@@ -124,3 +124,78 @@
     padding-top: 24px;
   }
 }
+
+/* light theme: the same ink, ivory and grey, swapped round */
+.hero {
+  --dark: #0e0e10;
+  --light: #f7f7f3;
+  --mute: #6f7076;
+  background: var(--light);
+  color: var(--dark);
+}
+
+.hero .hero__copy .btn {
+  background: var(--dark);
+  color: var(--light);
+  pointer-events: auto;
+}
+
+.hero__copy {
+  pointer-events: none;
+}
+
+/* phones: words first, then the photos in their own row underneath, so nothing overlaps */
+@media (max-width: 720px) {
+  .hero {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__copy {
+    position: static;
+    justify-content: flex-start;
+    padding: 104px 20px 24px;
+  }
+
+  .hero__field {
+    position: relative;
+    order: 2;
+    flex: none;
+    height: 52vw;
+    margin-top: auto;
+    margin-bottom: 24px;
+  }
+
+  .hero__cursors {
+    display: none;
+  }
+
+  .hero .hp[data-phone] {
+    top: 4vw;
+    width: 27vw;
+    aspect-ratio: 4 / 5;
+  }
+
+  .hero .hp[data-id="a"] {
+    left: 1vw;
+    top: 8vw;
+  }
+
+  .hero .hp[data-id="b"] {
+    left: 25vw;
+    top: 2vw;
+  }
+
+  .hero .hp[data-id="lead"] {
+    left: 48vw;
+    top: 9vw;
+  }
+
+  .hero .hp[data-id="g"] {
+    left: 72vw;
+    top: 3vw;
+  }
+}
