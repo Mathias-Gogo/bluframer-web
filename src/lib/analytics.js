@@ -1,7 +1,7 @@
 import posthog from "posthog-js";
 
 const APP_NAME = "asha-web";
-const INGEST_ENDPOINT = "https://asha-workspace.vercel.app/api/analytics/ingest";
+const INGEST_ENDPOINT = "https://workspace.asha-ng.workers.dev/api/analytics/ingest";
 const POSTHOG_KEY =
   import.meta.env.VITE_POSTHOG_KEY || "phc_wYWsqev2gLLip4oMX4SxBDaoKLcU62qnPhUQZ5LgPRFg";
 const SESSION_KEY = "asha_analytics_sid";

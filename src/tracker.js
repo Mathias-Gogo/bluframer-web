@@ -1,5 +1,5 @@
 // Sends each page visited, and the seconds spent on it, to the team workspace.
-const ENDPOINT = "https://asha-workspace.vercel.app/api/analytics/ingest";
+const ENDPOINT = "https://workspace.asha-ng.workers.dev/api/analytics/ingest";
 
 if (location.hostname !== "localhost") { // keep your own testing out of the numbers
     const sid = sessionStorage.getItem("asha_sid") || crypto.randomUUID();
