@@ -125,7 +125,7 @@ export default function ParticleHero() {
       <canvas className="ph__dots" ref={canvas} aria-hidden="true" />
       <div className="ph__copy">
         <h1>Helping computers<br />understand the <em>real world.</em></h1>
-        <p>Asha is an AI research company working on computer vision.</p>
+        <p>Asha Technologies is an AI research company working on computer vision.</p>
         <a className="ph__cta" href="/idia">See Asha for photographers</a>
       </div>
     </main>
