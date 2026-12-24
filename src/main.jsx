@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import Root from "./Root";
 import "./styles/tokens.css";
 import { initAnalytics } from "./lib/analytics";
+import "./tracker";
 
 initAnalytics();
 
